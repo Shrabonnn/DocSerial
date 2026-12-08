@@ -24,6 +24,10 @@ import '../view/doctors/department_doctors_screen.dart';
 import '../view/doctors/doctor_detail_screen.dart';
 import 'package:doctor_queue/view/bookings/booking_detail_screen.dart';
 import 'package:doctor_queue/view/bookings/reschedule_screen.dart';
+import 'package:doctor_queue/view/account/delete_account_screen.dart';
+import 'package:doctor_queue/view/account/edit_family_member_screen.dart';
+import 'package:doctor_queue/view/account/past_visits_screen.dart';
+import '../view/notifications/notifications_screen.dart';
 class Routes {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     // Small helper so each case is one line.
@@ -90,6 +94,18 @@ class Routes {
         return go(const LiveQueueScreen());
       case RoutesName.your_turn_screen:
         return go(const YourTurnScreen(), AppTransition.scale);
+
+    // Notification
+      case RoutesName.notifications_screen:
+        return go(const NotificationsScreen());
+
+
+      case RoutesName.past_visits_screen:
+        return go(const PastVisitsScreen(), AppTransition.fade);
+      case RoutesName.edit_family_member_screen:
+        return go(const EditFamilyMemberScreen(), AppTransition.slideUp);
+      case RoutesName.delete_account_screen:
+        return go(const DeleteAccountScreen());
 
     // Main app — NEW
       case RoutesName.home_screen:

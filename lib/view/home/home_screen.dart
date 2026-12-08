@@ -1,3 +1,4 @@
+import 'package:doctor_queue/routes/routes_name.dart';
 import 'package:doctor_queue/utils/app_sizes.dart';
 import 'package:doctor_queue/utils/theme/theme_ext.dart';
 import 'package:doctor_queue/widget/app_avatar.dart';
@@ -5,15 +6,15 @@ import 'package:doctor_queue/widget/app_button.dart';
 import 'package:doctor_queue/widget/app_search_field.dart';
 import 'package:doctor_queue/widget/app_text.dart';
 import 'package:doctor_queue/widget/doctor_tile.dart';
+import 'package:doctor_queue/widget/empty_inline_card.dart';
 import 'package:doctor_queue/widget/section_header.dart';
 import 'package:doctor_queue/widget/serial_slip.dart';
 import 'package:flutter/material.dart';
 
-import '../../routes/routes_name.dart';
-
 // ── Sample data (replace with API data) ──
 const _userName = 'Rafiq';
 const _hasBooking = true; // false = first-visit layout (P16)
+const _nobodyToday = false; // true = no more sessions today (P43)
 
 const _today = [
   (initials: 'AR', name: 'Dr. Arif Rahman', dept: 'Medicine', time: '5:00 PM', left: 11),
@@ -28,7 +29,7 @@ const _popular = [
   (initials: 'KI', name: 'Dr. Kamrul Islam', dept: 'Orthopaedics', next: 'Wed 4:00 PM'),
 ];
 
-/// P16 · Home (first visit) and P17 · Home (with a booking).
+/// P16 · Home (first visit), P17 · Home (with a booking), P43 · nobody sitting today.
 class HomeScreen extends StatelessWidget {
   final VoidCallback? onSearchTap; // opens the Doctors tab
   final VoidCallback? onBookingsTap;
@@ -42,8 +43,12 @@ class HomeScreen extends StatelessWidget {
     return 'Good evening';
   }
 
+  void _openDoctor(BuildContext context) => Navigator.pushNamed(context, RoutesName.doctor_detail_screen);
+
   @override
   Widget build(BuildContext context) {
+    final today = _today.where((_) => !_nobodyToday).toList();
+
     return SafeArea(
       bottom: false,
       child: ListView(
@@ -61,7 +66,7 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              _BellButton(onTap: () {}), // TODO: open Notifications
+              _BellButton(onTap: () => Navigator.pushNamed(context, RoutesName.notifications_screen)),
             ],
           ),
           const SizedBox(height: 12),
@@ -79,32 +84,47 @@ class HomeScreen extends StatelessWidget {
               onTap: onBookingsTap,
             ),
             const SizedBox(height: 12),
-            AppButton(title: 'Open live queue', onPressed: () => Navigator.pushNamed(context, RoutesName.live_queue_screen),), // TODO: open Live queue
+            AppButton(title: 'Open live queue', onPressed: () => Navigator.pushNamed(context, RoutesName.live_queue_screen)),
           ] else
-            // P16: featured doctor
-            _FeaturedCard(onTap: () {}), // TODO: open Doctor detail
+          // P16: featured doctor
+            _FeaturedCard(onTap: () => _openDoctor(context)),
 
-          SectionHeader(title: 'Sitting today', actionText: 'See all', onAction: onSearchTap),
-          SizedBox(
-            height: 168,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              clipBehavior: Clip.none,
-              itemCount: _today.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
-              itemBuilder: (_, i) {
-                final d = _today[i];
-                return _TodayCard(
-                  initials: d.initials,
-                  name: d.name,
-                  dept: d.dept,
-                  time: d.time,
-                  left: d.left,
-                  onTap: () {}, // TODO: open Doctor detail
-                );
-              },
+          SectionHeader(title: 'Sitting today', actionText: today.isEmpty ? null : 'See all', onAction: onSearchTap),
+          if (today.isEmpty) ...[
+            // P43 · nobody left today
+            const EmptyInlineCard(
+              icon: Icons.calendar_today_outlined,
+              title: 'No more sessions today',
+              subtitle: 'Tomorrow: 9 doctors from 10:00 AM',
             ),
-          ),
+            const SizedBox(height: 12),
+            AppButton(
+              title: "See tomorrow's doctors",
+              backgroundColor: context.Appcolor.lightVersionOfPrimaryLightVersion,
+              foregroundColor: context.Appcolor.primary,
+              onPressed: onSearchTap,
+            ),
+          ] else
+            SizedBox(
+              height: 168,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                itemCount: today.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (_, i) {
+                  final d = today[i];
+                  return _TodayCard(
+                    initials: d.initials,
+                    name: d.name,
+                    dept: d.dept,
+                    time: d.time,
+                    left: d.left,
+                    onTap: () => _openDoctor(context),
+                  );
+                },
+              ),
+            ),
 
           SectionHeader(title: 'Departments', actionText: 'All', onAction: onSearchTap),
           GridView.count(
@@ -116,7 +136,11 @@ class HomeScreen extends StatelessWidget {
             childAspectRatio: 1.15,
             padding: EdgeInsets.zero,
             children: [
-              for (final name in _departments) _DepartmentCard(name: name, onTap: () {}), // TODO: open Department
+              for (final name in _departments)
+                _DepartmentCard(
+                  name: name,
+                  onTap: () => Navigator.pushNamed(context, RoutesName.department_doctors_screen, arguments: name),
+                ),
             ],
           ),
 
@@ -127,7 +151,7 @@ class HomeScreen extends StatelessWidget {
               name: d.name,
               subtitle: d.dept,
               meta: 'Next: ${d.next}',
-              onTap: () {}, // TODO: open Doctor detail
+              onTap: () => _openDoctor(context),
             ),
         ],
       ),

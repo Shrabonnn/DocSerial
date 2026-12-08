@@ -64,7 +64,9 @@ class ProfileScreen extends StatelessWidget {
                     name: f.name,
                     meta: f.relation,
                     trailing: Icon(Icons.chevron_right, size: 20, color: c.textSecondary),
-                    onTap: () {}, // TODO: open Edit family member
+                    onTap: () {
+                      Navigator.pushNamed(context, RoutesName.edit_family_member_screen);
+                    }, // TODO: open Edit family member
                   ),
 
                 const SectionHeader(title: 'Settings'),
@@ -82,7 +84,9 @@ class ProfileScreen extends StatelessWidget {
                   title: 'Delete account',
                   subtitle: 'Removes your data',
                   color: c.error,
-                  onTap: () {}, // TODO: open Delete account
+                  onTap: () {
+                    Navigator.pushNamed(context, RoutesName.delete_account_screen);
+                  }, // TODO: open Delete account
                 ),
               ],
             ),

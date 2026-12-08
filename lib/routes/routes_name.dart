@@ -39,4 +39,34 @@ class RoutesName {
   static const String live_queue_screen = '/live_queue';
   static const String your_turn_screen = '/your_turn';
 
+  // Notification
+  static const String notifications_screen = '/notifications';
+
+
+
+  // account
+  static const String past_visits_screen = '/past_visits';
+  static const String edit_family_member_screen = '/edit_family_member';
+  static const String delete_account_screen = '/delete_account';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // Admin
+
+  // Admin
+  static const String admin_home_screen = '/admin_home';
 }

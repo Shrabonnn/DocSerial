@@ -16,9 +16,9 @@ class NavBarScreen extends StatefulWidget {
 
 class _NavBarScreenState extends State<NavBarScreen> {
   int _index = 0;
-  bool _readArgs = false; // NEW
+  bool _readArgs = false;
 
-  // NEW: read the starting tab from route arguments (only once)
+  // Read the starting tab from route arguments (only once)
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -41,7 +41,7 @@ class _NavBarScreenState extends State<NavBarScreen> {
         children: [
           HomeScreen(onSearchTap: () => _goTo(1), onBookingsTap: () => _goTo(2)),
           const DoctorsScreen(),
-          const BookingsScreen(),
+          BookingsScreen(onFindDoctor: () => _goTo(1)),
           const ProfileScreen(),
         ],
       ),

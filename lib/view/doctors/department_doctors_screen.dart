@@ -19,9 +19,10 @@ const _doctors = [
 ];
 
 const _filters = ['Any day', 'Today', 'Tomorrow', 'This week'];
+const _noDoctors = false; // true = department has no sessions this week (P46)
 
 /// P19 · Department doctors. Gets the department name from route arguments.
-/// P46 (no doctors) = the empty state below.
+/// P46 (no doctors this week) = the empty state below.
 class DepartmentDoctorsScreen extends StatefulWidget {
   const DepartmentDoctorsScreen({super.key});
 
@@ -38,6 +39,7 @@ class _DepartmentDoctorsScreenState extends State<DepartmentDoctorsScreen> {
     final department = ModalRoute.of(context)?.settings.arguments as String? ?? 'Medicine';
 
     final list = _doctors.where((d) {
+      if (_noDoctors) return false;
       switch (_filter) {
         case 1:
           return d.day == 0;
@@ -74,29 +76,41 @@ class _DepartmentDoctorsScreenState extends State<DepartmentDoctorsScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  if (list.isEmpty)
+                  if (list.isEmpty && _filter == 0)
+                  // P46 · no doctor in this department this week
                     EmptyState(
                       icon: Icons.local_hospital_outlined,
-                      title: 'No $department sessions',
-                      text: 'No doctor in this department has sessions for this day. Try another day.',
+                      title: 'No $department sessions right now',
+                      text: 'No doctor in this department has sessions in the next 7 days. Check back later or call the front desk.',
+                      buttonText: 'See other departments',
+                      onPressed: () => Navigator.pop(context),
+                      secondaryButtonText: 'Call front desk',
+                      onSecondaryPressed: () {}, // TODO: call the hospital number (url_launcher)
+                    )
+                  else if (list.isEmpty)
+                  // Only the picked day is empty
+                    EmptyState(
+                      icon: Icons.calendar_today_outlined,
+                      title: 'No sessions ${_filters[_filter].toLowerCase()}',
+                      text: 'Try another day.',
                       buttonText: 'Show any day',
                       onPressed: () => setState(() => _filter = 0),
                     )
                   else ...[
-                    AppText.small('${list.length} doctor${list.length == 1 ? '' : 's'}'),
-                    for (final d in list)
-                      DoctorTile(
-                        initials: d.initials,
-                        name: d.name,
-                        subtitle: department,
-                        meta: '${d.time} · ${d.fee}',
-                        // Full sessions are shown, not hidden
-                        trailing: d.left == 0
-                            ? AppBadge(text: 'Full', backgroundColor: c.errorBackground, foregroundColor: c.error)
-                            : AppBadge(text: '${d.left} left'),
-                        onTap: () => Navigator.pushNamed(context, RoutesName.doctor_detail_screen),
-                      ),
-                  ],
+                      AppText.small('${list.length} doctor${list.length == 1 ? '' : 's'}'),
+                      for (final d in list)
+                        DoctorTile(
+                          initials: d.initials,
+                          name: d.name,
+                          subtitle: department,
+                          meta: '${d.time} · ${d.fee}',
+                          // Full sessions are shown, not hidden
+                          trailing: d.left == 0
+                              ? AppBadge(text: 'Full', backgroundColor: c.errorBackground, foregroundColor: c.error)
+                              : AppBadge(text: '${d.left} left'),
+                          onTap: () => Navigator.pushNamed(context, RoutesName.doctor_detail_screen),
+                        ),
+                    ],
                 ],
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:doctor_queue/routes/routes.dart';
 import 'package:doctor_queue/routes/routes_name.dart';
 import 'package:doctor_queue/utils/theme/app_theme.dart';
+import 'package:doctor_queue/widget/connectivity_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       // Light / dark follow the phone setting.
-      theme: appTheme.light,
+      theme: appTheme.dark,
       darkTheme: appTheme.dark,
       themeMode: ThemeMode.system,
 
@@ -39,7 +40,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return ColoredBox(
           color: Theme.of(context).scaffoldBackgroundColor,
-          child: child!,
+          child: ConnectivityBanner(child: child!),
         );
       },
     );
