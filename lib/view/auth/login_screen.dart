@@ -31,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _login() {
-    final email = _emailC.text.trim();
+   /* final email = _emailC.text.trim();
 
     setState(() {
       _emailError = email.isEmpty
@@ -41,8 +41,9 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     if (_emailError != null || _passwordError != null) return;
-    // TODO: call login API, then go to Home.
+    */// TODO: call login API, then go to Home.
     // Wrong password from API → _passwordError = 'Password is incorrect. Try again or reset it.'
+    Navigator.pushNamed(context, RoutesName.admin_home_screen); // TEST
   }
 
   @override

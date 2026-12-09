@@ -69,4 +69,17 @@ class RoutesName {
 
   // Admin
   static const String admin_home_screen = '/admin_home';
+
+  static const String queue_control_screen = '/queue_control';
+  static const String edit_doctor_screen = '/edit_doctor';
+  static const String add_doctor_screen = '/add_doctor';
+  static const String weekly_schedule_screen = '/weekly_schedule';
+  static const String queue_rules_screen = '/queue_rules';
+
+  static const String admin_profile_screen = '/admin_profile';
+  static const String staff_screen = '/staff';
+  static const String staff_member_screen = '/staff_member';
+  static const String invitation_waiting_screen = '/invitation_waiting';
+  static const String invitation_accepted_screen = '/invitation_accepted';
+  static const String invitation_expired_screen = '/invitation_expired';
 }

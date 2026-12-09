@@ -20,6 +20,7 @@ import 'package:doctor_queue/view/bookings/confirm_booking_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:doctor_queue/view/queue/live_queue_screen.dart';
 import 'package:doctor_queue/view/queue/your_turn_screen.dart';
+import '../view/admin/nav_bar/admin_nav_bar_screen.dart';
 import '../view/doctors/department_doctors_screen.dart';
 import '../view/doctors/doctor_detail_screen.dart';
 import 'package:doctor_queue/view/bookings/booking_detail_screen.dart';
@@ -28,6 +29,19 @@ import 'package:doctor_queue/view/account/delete_account_screen.dart';
 import 'package:doctor_queue/view/account/edit_family_member_screen.dart';
 import 'package:doctor_queue/view/account/past_visits_screen.dart';
 import '../view/notifications/notifications_screen.dart';
+import 'package:doctor_queue/view/admin/manage/edit_doctor_screen.dart';
+import 'package:doctor_queue/view/admin/manage/weekly_schedule_screen.dart';
+import 'package:doctor_queue/view/admin/queue/queue_control_screen.dart';
+import 'package:doctor_queue/view/admin/settings/queue_rules_screen.dart';
+
+import 'package:doctor_queue/view/admin/staff/admin_profile_screen.dart';
+import 'package:doctor_queue/view/admin/staff/staff_screen.dart';
+import 'package:doctor_queue/view/admin/staff/staff_member_screen.dart';
+import 'package:doctor_queue/view/account/invitation_waiting_screen.dart';
+import 'package:doctor_queue/view/account/invitation_accepted_screen.dart';
+import 'package:doctor_queue/view/account/invitation_expired_screen.dart';
+
+
 class Routes {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     // Small helper so each case is one line.
@@ -110,6 +124,36 @@ class Routes {
     // Main app — NEW
       case RoutesName.home_screen:
         return go(const NavBarScreen(), AppTransition.fade); // after login / setup
+
+      //Admin
+      case RoutesName.admin_home_screen:
+        return go(const AdminNavBarScreen(), AppTransition.fade);
+
+      case RoutesName.queue_control_screen:
+        return go(const QueueControlScreen());
+      case RoutesName.edit_doctor_screen:
+        return go(const EditDoctorScreen());
+      case RoutesName.add_doctor_screen:
+        return go(const EditDoctorScreen(isNew: true));
+      case RoutesName.weekly_schedule_screen:
+        return go(const WeeklyScheduleScreen());
+      case RoutesName.queue_rules_screen:
+        return go(const QueueRulesScreen());
+
+      case RoutesName.admin_profile_screen:
+        return go(const AdminProfileScreen());
+      case RoutesName.staff_screen:
+        return go(const StaffScreen());
+      case RoutesName.staff_member_screen:
+        return go(const StaffMemberScreen());
+      case RoutesName.invitation_waiting_screen:
+        return go(const InvitationWaitingScreen(), AppTransition.fade);
+      case RoutesName.invitation_accepted_screen:
+        return go(const InvitationAcceptedScreen(), AppTransition.scale);
+      case RoutesName.invitation_expired_screen:
+        return go(const InvitationExpiredScreen(), AppTransition.scale);
+
+
 
       default:
       // Never return the splash here — that causes the reload loop.

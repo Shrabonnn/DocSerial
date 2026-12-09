@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       // Light / dark follow the phone setting.
-      theme: appTheme.dark,
+      theme: appTheme.light,
       darkTheme: appTheme.dark,
       themeMode: ThemeMode.system,
 
